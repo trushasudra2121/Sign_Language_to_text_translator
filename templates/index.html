@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SignSpeak — Sign Language Translator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="ambient">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">
+    <span class="logo-text">SignSpeak</span>
+  </div>
+  <div class="header-center">
+    <span class="tagline">Real-time Sign Language → Text + AI Grammar</span>
+  </div>
+  <div class="status-chip">
+    {% if model_loaded %}
+    <span class="dot dot-green"></span> Model Ready
+    {% else %}
+    <span class="dot dot-red"></span> No Model
+    {% endif %}
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- LEFT: Camera -->
+  <section class="panel panel-camera">
+    <div class="panel-header">
+      <h2 class="panel-title"><span class="panel-icon">📷</span> Camera Feed</h2>
+      <div class="cam-indicators">
+        <div class="indicator">
+          <span class="dot dot-gray" id="handDot"></span>
+          <span id="handLabel">No hand</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="camera-wrapper">
+      <img src="/video_feed" alt="Camera">
+      <div class="camera-overlay">
+        <div class="gesture-badge" id="gestureBadge" style="display:none">
+          <div class="badge-label">GESTURE</div>
+          <div class="badge-name" id="badgeName">—</div>
+          <div class="badge-conf" id="badgeConf">0%</div>
+        </div>
+        <div class="scan-line"></div>
+      </div>
+    </div>
+
+    <!-- Detection bar -->
+    <div class="detection-bar">
+      <div class="det-item">
+        <span class="det-label">Gesture</span>
+        <span class="det-value" id="detGesture">—</span>
+      </div>
+      <div class="det-divider"></div>
+      <div class="det-item">
+        <span class="det-label">Confidence</span>
+        <span class="det-value" id="detConf">—</span>
+      </div>
+      <div class="det-divider"></div>
+      <div class="det-item">
+        <span class="det-label">Hands</span>
+        <span class="det-value" id="detHands">0</span>
+      </div>
+    </div>
+
+    <!-- Available gestures -->
+    <div class="gesture-list-box">
+      <p class="hint-title">Available Gestures</p>
+      <div class="gesture-pills">
+        {% for g in gestures %}
+        <span class="gesture-pill" id="pill-{{ g }}">{{ g }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- How to use -->
+    <div class="hint-box">
+      <p class="hint-title">How to use</p>
+      <div class="hints">
+        <div class="hint"><span class="hint-key">Show sign</span> Hold steady ~1.5s → word added</div>
+        <div class="hint"><span class="hint-key">Fix Grammar</span> AI corrects the full sentence</div>
+        <div class="hint"><span class="hint-key">Backspace</span> Remove last word</div>
+        <div class="hint"><span class="hint-key">Clear</span> Reset everything</div>
+        <div class="hint"><span class="hint-key">🔊 Speak</span> Read sentence aloud</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">↔</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- RIGHT: Text -->
+  <section class="panel panel-text">
+    <div class="panel-header">
+      <h2 class="panel-title"><span class="panel-icon">💬</span> Translated Text</h2>
+      <div class="panel-actions">
+        <button class="btn-icon" id="copyBtn" title="Copy">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+        <button class="btn-icon" id="speakBtn" title="Speak">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Raw sentence display -->
+    <div class="text-section-label">Live Translation</div>
+    <div class="text-display-wrapper">
+      <div class="text-display" id="textDisplay">
+        <span id="sentenceText"></span><span class="current-word" id="currentWord"></span><span class="cursor-blink">|</span>
+      </div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">✋</div>
+        <p>Show a sign to the camera</p>
+        <p class="empty-sub">Words appear automatically</p>
+      </div>
+    </div>
+
+    <!-- AI Grammar correction -->
+    <div class="grammar-section">
+      <div class="grammar-header">
+        <span class="grammar-label">
+          <span class="ai-badge">AI</span> Grammar Corrected
+        </span>
+        <div class="grammar-actions">
+          <button class="btn-grammar-fix" id="fixGrammarBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Fix Grammar
+          </button>
+          <button class="btn-grammar-apply" id="applyBtn" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Apply
+          </button>
+        </div>
+      </div>
+      <div class="grammar-output" id="grammarOutput">
+        <span class="grammar-placeholder">Press "Fix Grammar" to auto-correct</span>
+      </div>
+      <div class="grammar-loading" id="grammarLoading">
+        <div class="spinner"></div> AI is correcting...
+      </div>
+    </div>
+
+    <!-- Edit area -->
+    <div class="edit-section">
+      <label class="edit-label">Edit manually</label>
+      <textarea class="edit-area" id="editArea" placeholder="Type or correct here..."></textarea>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="ctrl-btn btn-delete" id="backspaceBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 4H8l-7 8 7 8h13a2 2 0 002-2V6a2 2 0 00-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+        Backspace
+      </button>
+      <button class="ctrl-btn btn-clear" id="clearBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+        Clear All
+      </button>
+    </div>
+
+    <!-- Word history chips -->
+    <div class="word-history-label">Word History</div>
+    <div class="word-chips" id="wordChips"></div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat"><span class="stat-num" id="statWords">0</span><span class="stat-label">words</span></div>
+      <div class="stat"><span class="stat-num" id="statChars">0</span><span class="stat-label">chars</span></div>
+      <div class="stat"><span class="stat-num" id="statSigns">0</span><span class="stat-label">signs</span></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+{% if not model_loaded %}
+<div class="model-warning">
+  <span>⚠️</span>
+  <span>No model found. Run <code>python collect_data.py</code> then <code>python train_model.py</code></span>
+</div>
+{% endif %}
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

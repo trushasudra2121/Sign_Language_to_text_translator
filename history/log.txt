@@ -1,0 +1,12 @@
+2026-03-26 12:17:06 - Gesture: stop, Sentence: stop 
+2026-03-26 12:17:08 - Gesture: hello, Sentence: stop hello 
+2026-03-26 12:17:18 - Gesture: yes, Sentence: stop hello yes 
+2026-03-26 12:17:44 - Gesture: hello, Sentence: stop hello yes hello 
+2026-03-26 12:18:02 - Gesture: hello, Sentence: stop hello yes hello hello 
+2026-03-26 12:18:05 - Gesture: no, Sentence: stop hello yes hello hello no 
+2026-03-26 12:36:12 - Gesture: stop, Sentence: stop 
+2026-03-26 12:36:15 - Gesture: hello, Sentence: stop hello 
+2026-03-26 12:36:21 - Gesture: yes, Sentence: stop hello yes 
+2026-03-26 12:36:32 - Gesture: drink, Sentence: stop hello yes drink 
+2026-03-26 12:36:39 - Gesture: you, Sentence: stop hello yes drink you 
+2026-03-26 12:36:41 - Gesture: i, Sentence: stop hello yes drink you i 
