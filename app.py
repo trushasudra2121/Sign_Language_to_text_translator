@@ -12,6 +12,7 @@ import time
 import requests
 import os
 from collections import deque
+from src.sentence_builder import build_sentence
 
 from src.hand_detector import HandDetector
 from src.predictor     import GesturePredictor
@@ -134,12 +135,23 @@ def generate_frames():
                         now - state['_commit_cooldown'] > COMMIT_COOLDOWN):
                     # Add word to sentence
                     state['sentence'] += stable + ' '
+                    # Add word
                     state['word_history'].append(stable)
+
+                    #Limit history
                     if len(state['word_history']) > 20:
                         state['word_history'].pop(0)
+
+                    # Build smart sentence
+                    final_sentence = build_sentence(state['word_history'])
+
+                    # Update sentence
+                    state['sentence'] = final_sentence + ' '
+
                     state['_last_committed']  = stable
                     state['_commit_cooldown'] = now
                     buf.clear()
+
                     log_history(stable, state['sentence'])
 
         # ── Camera overlays ───────────────────────────────────────────────

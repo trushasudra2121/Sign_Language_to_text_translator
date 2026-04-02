@@ -19,5 +19,5 @@ class GesturePredictor:
         smoothed_idx   = argmax_safe(smoothed_probs)
         smoothed_conf  = float(np.max(smoothed_probs))
 
-        gesture = self.labels[smoothed_idx] if smoothed_conf > 0.6 else 'none'
+        gesture = self.labels[smoothed_idx] if smoothed_conf > 0.7 else 'none'
         return gesture, smoothed_conf
