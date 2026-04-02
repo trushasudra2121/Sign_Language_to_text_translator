@@ -18,6 +18,8 @@ from src.hand_detector import HandDetector
 from src.predictor     import GesturePredictor
 from src.utils         import load_labels, log_history
 
+import atexit
+
 app = Flask(__name__)
 
 # ── Load detector + predictor ─────────────────────────────────────────────
@@ -33,6 +35,19 @@ except Exception as e:
     labels       = []
     model_loaded = False
     print(f'⚠ Model load error: {e}')
+
+
+def shutdown_detector():
+    global detector
+    try:
+        if detector is not None:
+            detector.close()
+    except Exception:
+        pass
+    detector = None
+
+
+atexit.register(shutdown_detector)
 
 # ── State ─────────────────────────────────────────────────────────────────
 state = {
@@ -54,6 +69,22 @@ state_lock = threading.Lock()
 
 COMMIT_COOLDOWN  = 1.8    # seconds between committing same word
 BUFFER_REQUIRED  = 12     # frames gesture must be stable
+
+
+def reset_state():
+    with state_lock:
+        state['gesture'] = ''
+        state['confidence'] = 0.0
+        state['sentence'] = ''
+        state['current_word'] = ''
+        state['hand_detected'] = False
+        state['num_hands'] = 0
+        state['corrected'] = ''
+        state['correcting'] = False
+        state['word_history'] = []
+        state['_gesture_buffer'].clear()
+        state['_last_committed'] = ''
+        state['_commit_cooldown'] = 0
 
 # ── Grammar correction ─────────────────────────────────────────────────────
 def correct_grammar_async(text):
@@ -88,14 +119,50 @@ def correct_grammar_async(text):
 
 # ── Video stream ───────────────────────────────────────────────────────────
 def generate_frames():
-    cap = cv2.VideoCapture(0)
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+    def _open_camera():
+        # Prefer old/default behavior first, then Windows-specific fallbacks.
+        candidates = [
+            ('default', None),
+            ('dshow', getattr(cv2, 'CAP_DSHOW', None)),
+            ('msmf', getattr(cv2, 'CAP_MSMF', None)),
+        ]
+
+        for _, backend in candidates:
+            cap_obj = cv2.VideoCapture(0) if backend is None else cv2.VideoCapture(0, backend)
+            if cap_obj and cap_obj.isOpened():
+                cap_obj.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+                cap_obj.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+                return cap_obj
+            if cap_obj:
+                cap_obj.release()
+        return None
+
+    cap = _open_camera()
+    last_ok_time = time.time()
 
     while True:
+        if cap is None:
+            cap = _open_camera()
+            if cap is None:
+                # Keep stream alive with a status frame while reconnecting.
+                frame = np.zeros((480, 640, 3), dtype=np.uint8)
+                cv2.putText(frame, 'Camera reconnecting...', (165, 230),
+                           cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 220, 255), 2)
+                ret2, buf2 = cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, 85])
+                if ret2:
+                    yield (b'--frame\r\nContent-Type: image/jpeg\r\n\r\n' + buf2.tobytes() + b'\r\n')
+                time.sleep(0.15)
+                continue
+
         ret, frame = cap.read()
         if not ret:
-            break
+            # Handle temporary camera glitches by reconnecting instead of ending stream.
+            if cap:
+                cap.release()
+            cap = None
+            continue
+
+        last_ok_time = time.time()
 
         frame = cv2.flip(frame, 1)
         h, w  = frame.shape[:2]
@@ -197,11 +264,19 @@ def generate_frames():
             continue
         yield (b'--frame\r\nContent-Type: image/jpeg\r\n\r\n' + buf2.tobytes() + b'\r\n')
 
-    cap.release()
+        # Safety: if webcam stalls for too long, force reopen.
+        if time.time() - last_ok_time > 2.5:
+            if cap:
+                cap.release()
+            cap = None
+
+    if cap:
+        cap.release()
 
 # ── Routes ─────────────────────────────────────────────────────────────────
 @app.route('/')
 def index():
+    reset_state()
     return render_template('index.html',
                            model_loaded=model_loaded,
                            gestures=labels)
@@ -229,12 +304,18 @@ def get_state():
 @app.route('/clear', methods=['POST'])
 def clear():
     with state_lock:
+        state['gesture']       = ''
+        state['confidence']    = 0.0
         state['sentence']     = ''
         state['current_word'] = ''
+        state['hand_detected'] = False
+        state['num_hands']     = 0
         state['corrected']    = ''
+        state['correcting']   = False
         state['word_history'] = []
         state['_gesture_buffer'].clear()
         state['_last_committed'] = ''
+        state['_commit_cooldown'] = 0
     return jsonify({'ok': True})
 
 @app.route('/backspace', methods=['POST'])
@@ -289,6 +370,7 @@ def speak():
     return jsonify({'ok': True})
 
 if __name__ == '__main__':
+    reset_state()
     print('\n=== SignSpeak — Sign Language Translator ===')
     print('Open: http://localhost:5000\n')
     app.run(debug=False, host='0.0.0.0', port=5000, threaded=True)

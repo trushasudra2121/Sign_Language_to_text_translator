@@ -1,28 +1,58 @@
 // SignSpeak — Frontend JS
 const $ = id => document.getElementById(id);
 
-const handDot       = $("handDot");
-const handLabel     = $("handLabel");
-const detGesture    = $("detGesture");
-const detConf       = $("detConf");
-const detHands      = $("detHands");
-const gestureBadge  = $("gestureBadge");
-const badgeName     = $("badgeName");
-const badgeConf     = $("badgeConf");
-const sentenceText  = $("sentenceText");
-const currentWord   = $("currentWord");
-const editArea      = $("editArea");
-const emptyState    = $("emptyState");
+const handDot = $("handDot");
+const handLabel = $("handLabel");
+const detGesture = $("detGesture");
+const detConf = $("detConf");
+const detHands = $("detHands");
+const gestureBadge = $("gestureBadge");
+const badgeName = $("badgeName");
+const badgeConf = $("badgeConf");
+const sentenceText = $("sentenceText");
+const currentWord = $("currentWord");
+const editArea = $("editArea");
+const emptyState = $("emptyState");
 const grammarOutput = $("grammarOutput");
-const grammarLoading= $("grammarLoading");
-const applyBtn      = $("applyBtn");
-const wordChips     = $("wordChips");
-const statWords     = $("statWords");
-const statChars     = $("statChars");
-const statSigns     = $("statSigns");
-const toast         = $("toast");
+const grammarLoading = $("grammarLoading");
+const applyBtn = $("applyBtn");
+const wordChips = $("wordChips");
+const statWords = $("statWords");
+const statChars = $("statChars");
+const statSigns = $("statSigns");
+const toast = $("toast");
 
 let prevSentence = "", lastCorrected = "", editMode = false, signCount = 0;
+
+function clearVisualState() {
+  wordChips.innerHTML = "";
+  signCount = 0;
+  statSigns.textContent = 0;
+  sentenceText.textContent = "";
+  currentWord.textContent = "";
+  editArea.value = "";
+  detGesture.textContent = "—";
+  detConf.textContent = "—";
+  detHands.textContent = "0";
+  handLabel.textContent = "No hand";
+  handDot.className = "dot dot-gray";
+  gestureBadge.style.display = "none";
+  document.querySelectorAll(".gesture-pill").forEach(p => p.classList.remove("active"));
+  statWords.textContent = 0;
+  statChars.textContent = 0;
+  emptyState.style.display = "flex";
+  grammarOutput.innerHTML = '<span class="grammar-placeholder">Press "Fix Grammar" to auto-correct</span>';
+  applyBtn.disabled = true;
+  lastCorrected = "";
+  prevSentence = "";
+}
+
+window.addEventListener("load", async () => {
+  clearVisualState();
+  try {
+    await fetch("/clear", { method: "POST" });
+  } catch (e) { }
+});
 
 // ── Poll server ────────────────────────────────────────────────────────────
 setInterval(async () => {
@@ -30,16 +60,16 @@ setInterval(async () => {
   try {
     const d = await (await fetch("/state")).json();
     updateUI(d);
-  } catch(e) {}
+  } catch (e) { }
 }, 200);
 
 function updateUI(d) {
   const { gesture, confidence, sentence, current_word,
-          hand_detected, num_hands, word_history,
-          corrected, correcting } = d;
+    hand_detected, num_hands, word_history,
+    corrected, correcting } = d;
 
   // Hand indicator
-  handDot.className   = hand_detected ? "dot dot-active" : "dot dot-gray";
+  handDot.className = hand_detected ? "dot dot-active" : "dot dot-gray";
   handLabel.textContent = num_hands === 0 ? "No hand"
     : num_hands === 1 ? "1 hand detected" : "2 hands detected";
   detHands.textContent = num_hands;
@@ -47,11 +77,11 @@ function updateUI(d) {
   // Gesture badge + pill highlight
   if (gesture) {
     gestureBadge.style.display = "block";
-    badgeName.textContent      = gesture;
-    badgeConf.textContent      = confidence + "%";
-    detGesture.textContent     = gesture;
-    detConf.textContent        = confidence + "%";
-    detGesture.style.color     = "var(--accent2)";
+    badgeName.textContent = gesture;
+    badgeConf.textContent = confidence + "%";
+    detGesture.textContent = gesture;
+    detConf.textContent = confidence + "%";
+    detGesture.style.color = "var(--accent2)";
 
     // Highlight active pill
     document.querySelectorAll(".gesture-pill").forEach(p => p.classList.remove("active"));
@@ -59,9 +89,9 @@ function updateUI(d) {
     if (pill) pill.classList.add("active");
   } else {
     gestureBadge.style.display = "none";
-    detGesture.textContent     = "—";
-    detConf.textContent        = "—";
-    detGesture.style.color     = "var(--text-muted)";
+    detGesture.textContent = "—";
+    detConf.textContent = "—";
+    detGesture.style.color = "var(--text-muted)";
     document.querySelectorAll(".gesture-pill").forEach(p => p.classList.remove("active"));
   }
 
@@ -75,7 +105,7 @@ function updateUI(d) {
 
   // Sentence display
   sentenceText.textContent = sentence;
-  currentWord.textContent  = current_word ? " " + current_word : "";
+  currentWord.textContent = current_word ? " " + current_word : "";
 
   // Sync edit area
   if (document.activeElement !== editArea) {
@@ -107,7 +137,7 @@ function updateUI(d) {
 
 function addChip(word) {
   const chip = document.createElement("div");
-  chip.className   = "word-chip";
+  chip.className = "word-chip";
   chip.textContent = word;
   wordChips.appendChild(chip);
   while (wordChips.children.length > 15) wordChips.removeChild(wordChips.firstChild);
@@ -121,10 +151,7 @@ $("backspaceBtn").addEventListener("click", async () => {
 
 $("clearBtn").addEventListener("click", async () => {
   await fetch("/clear", { method: "POST" });
-  wordChips.innerHTML = "";
-  signCount = 0; statSigns.textContent = 0;
-  grammarOutput.innerHTML = '<span class="grammar-placeholder">Press "Fix Grammar" to auto-correct</span>';
-  applyBtn.disabled = true; lastCorrected = "";
+  clearVisualState();
   showToast("Cleared");
 });
 
@@ -163,7 +190,7 @@ $("applyBtn").addEventListener("click", async () => {
 
 // Edit sync
 editArea.addEventListener("focus", () => editMode = true);
-editArea.addEventListener("blur",  () => editMode = false);
+editArea.addEventListener("blur", () => editMode = false);
 editArea.addEventListener("input", async () => {
   await fetch("/set_sentence", {
     method: "POST",
@@ -175,9 +202,9 @@ editArea.addEventListener("input", async () => {
 // Keyboard shortcuts
 document.addEventListener("keydown", e => {
   if (document.activeElement === editArea) return;
-  if      (e.key === "Backspace") { e.preventDefault(); $("backspaceBtn").click(); }
-  else if (e.key === "Delete")    { e.preventDefault(); $("clearBtn").click(); }
-  else if (e.key === "g")         { e.preventDefault(); $("fixGrammarBtn").click(); }
+  if (e.key === "Backspace") { e.preventDefault(); $("backspaceBtn").click(); }
+  else if (e.key === "Delete") { e.preventDefault(); $("clearBtn").click(); }
+  else if (e.key === "g") { e.preventDefault(); $("fixGrammarBtn").click(); }
 });
 
 // Toast

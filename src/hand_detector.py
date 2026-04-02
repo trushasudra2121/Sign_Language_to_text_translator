@@ -5,6 +5,16 @@ from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python.vision import HandLandmarker, HandLandmarkerOptions, RunningMode
 
 
+def _safe_hand_landmarker_del(self):
+    try:
+        self.close()
+    except Exception:
+        pass
+
+
+HandLandmarker.__del__ = _safe_hand_landmarker_del
+
+
 class HandDetector:
     def __init__(self, static_image_mode=False, max_num_hands=2,
                  min_detection_confidence=0.7, min_tracking_confidence=0.5):
@@ -29,6 +39,24 @@ class HandDetector:
             (0,17),(17,18),(18,19),(19,20),
             (5,9),(9,13),(13,17)
         ]
+
+    def close(self):
+        detector = getattr(self, 'detector', None)
+        if detector is None:
+            return
+        try:
+            detector.close()
+        except RuntimeError:
+            pass
+        except Exception:
+            pass
+        self.detector = None
+
+    def __del__(self):
+        try:
+            self.close()
+        except Exception:
+            pass
 
     def find_landmarks(self, image, draw=True):
         image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)

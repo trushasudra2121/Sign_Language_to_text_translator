@@ -3,7 +3,7 @@ import os
 import json
 from datetime import datetime
 
-GESTURES = ['none', 'hello', 'yes', 'no', 'thank_you', 'please', 'stop', 'help', 'eat', 'drink', 'done']
+GESTURES = ['none', 'hello', 'yes', 'no', 'thank_you', 'please', 'stop', 'help', 'eat', 'drink', 'done','bye']
 LABELS_PATH = 'models/labels.json'
 
 

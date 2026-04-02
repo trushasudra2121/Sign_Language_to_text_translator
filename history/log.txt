@@ -50,3 +50,16 @@
 2026-04-02 09:27:31 - Gesture: hello, Sentence: Hello! how are you? 
 2026-04-02 10:35:22 - Gesture: hello, Sentence: Hello! how are you? 
 2026-04-02 10:59:36 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 13:11:49 - Gesture: no, Sentence: No. 
+2026-04-02 13:18:06 - Gesture: no, Sentence: No. 
+2026-04-02 16:29:08 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:29:13 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:29:16 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:35:34 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:36:38 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:36:49 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:47:04 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:48:17 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:53:32 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:53:35 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-02 16:53:39 - Gesture: hello, Sentence: Hello! how are you? 
