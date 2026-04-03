@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SignSpeak — Sign Language Translator</title>
+<script>
+  (function () {
+    try {
+      const storedTheme = localStorage.getItem("theme");
+      const systemTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = storedTheme || systemTheme;
+    } catch (error) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/css/style.css">
@@ -24,12 +35,18 @@
   <div class="header-center">
     <span class="tagline">Real-time Sign Language → Text + AI Grammar</span>
   </div>
-  <div class="status-chip">
-    {% if model_loaded %}
-    <span class="dot dot-green"></span> Model Ready
-    {% else %}
-    <span class="dot dot-red"></span> No Model
-    {% endif %}
+  <div class="header-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
+      <span class="theme-toggle-icon" id="themeIcon">☾</span>
+      <span class="theme-toggle-label" id="themeLabel">Dark</span>
+    </button>
+    <div class="status-chip">
+      {% if model_loaded %}
+      <span class="dot dot-green"></span> Model Ready
+      {% else %}
+      <span class="dot dot-red"></span> No Model
+      {% endif %}
+    </div>
   </div>
 </header>
 

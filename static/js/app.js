@@ -21,8 +21,30 @@ const statWords = $("statWords");
 const statChars = $("statChars");
 const statSigns = $("statSigns");
 const toast = $("toast");
+const themeToggle = $("themeToggle");
+const themeIcon = $("themeIcon");
+const themeLabel = $("themeLabel");
 
 let prevSentence = "", lastCorrected = "", editMode = false, signCount = 0;
+
+function getPreferredTheme() {
+  return document.documentElement.dataset.theme || "dark";
+}
+
+function syncThemeUI(theme) {
+  const isLight = theme === "light";
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-pressed", String(isLight));
+  themeIcon.textContent = isLight ? "☀" : "☾";
+  themeLabel.textContent = isLight ? "Light" : "Dark";
+}
+
+function setTheme(theme) {
+  syncThemeUI(theme);
+  localStorage.setItem("theme", theme);
+}
+
+syncThemeUI(getPreferredTheme());
 
 function clearVisualState() {
   wordChips.innerHTML = "";
@@ -52,6 +74,11 @@ window.addEventListener("load", async () => {
   try {
     await fetch("/clear", { method: "POST" });
   } catch (e) { }
+});
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = getPreferredTheme() === "light" ? "dark" : "light";
+  setTheme(nextTheme);
 });
 
 // ── Poll server ────────────────────────────────────────────────────────────
