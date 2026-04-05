@@ -70,21 +70,25 @@ class HandDetector:
         num_hands = 0
         if result.hand_landmarks:
             num_hands = len(result.hand_landmarks)
-            hand = result.hand_landmarks[0]
+            for hand_index, hand in enumerate(result.hand_landmarks):
+                if draw:
+                    color = (0, 255, 150) if hand_index == 0 else (255, 180, 60)
+                    line_color = (0, 200, 200) if hand_index == 0 else (255, 120, 0)
 
-            if draw:
-                for lm in hand:
-                    cx, cy = int(lm.x * w), int(lm.y * h)
-                    cv2.circle(image, (cx, cy), 5, (0, 255, 150), -1)
-                for connection in self._hand_connections:
-                    x0 = int(hand[connection[0]].x * w)
-                    y0 = int(hand[connection[0]].y * h)
-                    x1 = int(hand[connection[1]].x * w)
-                    y1 = int(hand[connection[1]].y * h)
-                    cv2.line(image, (x0, y0), (x1, y1), (0, 200, 200), 2)
+                    for lm in hand:
+                        cx, cy = int(lm.x * w), int(lm.y * h)
+                        cv2.circle(image, (cx, cy), 5, color, -1)
 
-            for lm in hand:
-                landmarks.extend([lm.x, lm.y, lm.z])
+                    for connection in self._hand_connections:
+                        x0 = int(hand[connection[0]].x * w)
+                        y0 = int(hand[connection[0]].y * h)
+                        x1 = int(hand[connection[1]].x * w)
+                        y1 = int(hand[connection[1]].y * h)
+                        cv2.line(image, (x0, y0), (x1, y1), line_color, 2)
+
+                if not landmarks:
+                    for lm in hand:
+                        landmarks.extend([lm.x, lm.y, lm.z])
 
         if len(landmarks) >= 63:
             landmarks = landmarks[:63]
