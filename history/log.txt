@@ -72,3 +72,69 @@
 2026-04-03 18:16:20 - Gesture: hello, Sentence: Hello! how are you? 
 2026-04-05 18:24:47 - Gesture: hello, Sentence: Hello! how are you? 
 2026-04-05 18:24:57 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 14:03:32 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 14:04:05 - Gesture: yes, Sentence: Yes. 
+2026-04-06 14:05:30 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:01:56 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:01:58 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:02:09 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:02:40 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:02:49 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:02:51 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:02:53 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:02:55 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:02:57 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:03:17 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:03:48 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:04:25 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:04:57 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:05:55 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:06:00 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:06:17 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:07:43 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:08:53 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:14:13 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:14:17 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:14:19 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:14:21 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:14:40 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:16:32 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:16:41 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:16:43 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:16:49 - Gesture: yes, Sentence: Yes. 
+2026-04-06 15:19:57 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:20:00 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:20:03 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:20:12 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:20:15 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:20:17 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:20:20 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:23:22 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:23:28 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:23:30 - Gesture: yes, Sentence: Hello! how are you? 
+2026-04-06 15:23:42 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:23:45 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:23:50 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:23:52 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:24:26 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:31:29 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:31:31 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 15:31:33 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-06 15:31:35 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-06 15:31:43 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-06 15:31:44 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-06 15:31:45 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-06 15:31:49 - Gesture: hello, Sentence: Hello! how are you? Yes. Hello! how are you? 
+2026-04-06 15:31:50 - Gesture: hello, Sentence: Hello! how are you? Yes. Hello! how are you? 
+2026-04-06 15:31:52 - Gesture: hello, Sentence: Hello! how are you? Yes. Hello! how are you? 
+2026-04-06 18:25:01 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 18:25:03 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 18:25:06 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-06 18:25:07 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-06 18:26:34 - Gesture: help, Sentence: Hello! how are you? Yes. Please help me. 
+2026-04-06 18:28:22 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-06 18:28:25 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-06 18:28:26 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-06 18:28:40 - Gesture: no, Sentence: Hello! how are you? Yes. No. 
+2026-04-06 18:28:57 - Gesture: help, Sentence: Hello! how are you? Yes. No. Please help me. 
+2026-04-06 18:28:58 - Gesture: help, Sentence: Hello! how are you? Yes. No. Please help me. 

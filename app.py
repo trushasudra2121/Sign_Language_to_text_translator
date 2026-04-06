@@ -53,22 +53,24 @@ atexit.register(shutdown_detector)
 state = {
     'gesture':       '',      # current detected gesture
     'confidence':    0.0,
-    'sentence':      '',      # committed sentence
-    'current_word':  '',      # word being shown right now
+    'sentence':      '',      # committed sentence (accumulated text)
+    'current_word':  '',      # word being shown right now (preview)
     'hand_detected': False,
     'num_hands':     0,
     'corrected':     '',
     'correcting':    False,
     'word_history':  [],      # list of committed words
     # internal
-    '_gesture_buffer': deque(maxlen=15),  # stability buffer
-    '_last_committed': '',
-    '_commit_cooldown': 0,
+    '_gesture_buffer': deque(maxlen=15),  # stability buffer for current gesture
+    '_last_committed': '',      # last word that was committed
+    '_last_commit_time': 0,     # timestamp of last commit
 }
 state_lock = threading.Lock()
 
-COMMIT_COOLDOWN  = 1.8    # seconds between committing same word
-BUFFER_REQUIRED  = 12     # frames gesture must be stable
+# ── Tuning parameters ─────────────────────────────────────────────────────
+COMMIT_COOLDOWN  = 0.8   # seconds between committing (prevents rapid repeats of same sign)
+BUFFER_REQUIRED  = 4     # frames gesture must be stable (~130ms at 30fps)
+CONFIDENCE_THRESHOLD = 0.65  # minimum confidence to consider a gesture
 
 
 def reset_state():
@@ -84,7 +86,7 @@ def reset_state():
         state['word_history'] = []
         state['_gesture_buffer'].clear()
         state['_last_committed'] = ''
-        state['_commit_cooldown'] = 0
+        state['_last_commit_time'] = 0
 
 # ── Grammar correction ─────────────────────────────────────────────────────
 def correct_grammar_async(text):
@@ -193,30 +195,39 @@ def generate_frames():
             else:
                 buf.clear()
 
-            # Commit when buffer is stable
+            # Commit when gesture is stable and meets confidence threshold
             if (len(buf) == BUFFER_REQUIRED
                     and len(set(buf)) == 1
-                    and gesture != 'none'):
+                    and gesture != 'none'
+                    and confidence >= CONFIDENCE_THRESHOLD):
                 stable = gesture
-                if (stable != state['_last_committed'] or
-                        now - state['_commit_cooldown'] > COMMIT_COOLDOWN):
-                    # Add word to sentence
-                    state['sentence'] += stable + ' '
-                    # Add word
+                # Check cooldown: allow same or different gesture after cooldown period
+                time_since_last = now - state['_last_commit_time']
+                
+                # Allow commit if:
+                # 1. Different gesture (no cooldown)
+                # 2. Same gesture but cooldown has passed
+                if stable != state['_last_committed'] or time_since_last > COMMIT_COOLDOWN:
+                    # ✓ Append word to sentence
+                    if state['sentence']:
+                        state['sentence'] += stable + ' '
+                    else:
+                        state['sentence'] = stable + ' '
+                    
+                    # Add to history
                     state['word_history'].append(stable)
 
-                    #Limit history
-                    if len(state['word_history']) > 20:
+                    # Limit history to recent words only
+                    if len(state['word_history']) > 50:
                         state['word_history'].pop(0)
 
-                    # Build smart sentence
+                    # Build sentence from history
                     final_sentence = build_sentence(state['word_history'])
+                    state['sentence'] = final_sentence + (' ' if final_sentence else '')
 
-                    # Update sentence
-                    state['sentence'] = final_sentence + ' '
-
-                    state['_last_committed']  = stable
-                    state['_commit_cooldown'] = now
+                    # Update tracking variables
+                    state['_last_committed'] = stable
+                    state['_last_commit_time'] = now
                     buf.clear()
 
                     log_history(stable, state['sentence'])
@@ -306,16 +317,16 @@ def clear():
     with state_lock:
         state['gesture']       = ''
         state['confidence']    = 0.0
-        state['sentence']     = ''
-        state['current_word'] = ''
+        state['sentence']      = ''
+        state['current_word']  = ''
         state['hand_detected'] = False
         state['num_hands']     = 0
-        state['corrected']    = ''
-        state['correcting']   = False
-        state['word_history'] = []
+        state['corrected']     = ''
+        state['correcting']    = False
+        state['word_history']  = []
         state['_gesture_buffer'].clear()
         state['_last_committed'] = ''
-        state['_commit_cooldown'] = 0
+        state['_last_commit_time'] = 0
     return jsonify({'ok': True})
 
 @app.route('/backspace', methods=['POST'])

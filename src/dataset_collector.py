@@ -17,66 +17,88 @@ class DatasetCollector:
         self.data        = []
 
     def _open_camera(self):
+        """Try multiple backends and camera indices to find working camera"""
+        # On Windows, prioritize MSMF (works best), then DSHOW, then default
         backend_candidates = [
-            getattr(cv2, 'CAP_DSHOW', None),
-            None,
-            getattr(cv2, 'CAP_MSMF', None),
+            ('MSMF', getattr(cv2, 'CAP_MSMF', None)),  # Try MSMF first (most reliable)
+            ('DSHOW', getattr(cv2, 'CAP_DSHOW', None)),
+            ('Default', None),
         ]
 
         camera_indices = [0, 1, 2]
 
         for camera_index in camera_indices:
-            for backend in backend_candidates:
-                cap = cv2.VideoCapture(camera_index) if backend is None else cv2.VideoCapture(camera_index, backend)
-                if not cap or not cap.isOpened():
-                    if cap:
-                        cap.release()
-                    continue
-
+            for backend_name, backend in backend_candidates:
                 try:
-                    cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
-                    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-                    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-                    cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
-                except Exception:
-                    pass
+                    cap = cv2.VideoCapture(camera_index) if backend is None else cv2.VideoCapture(camera_index, backend)
+                    if not cap or not cap.isOpened():
+                        if cap:
+                            cap.release()
+                        continue
 
-                # Accept the camera only if it actually returns a real frame.
-                ok = False
-                for _ in range(15):
-                    ret, frame = cap.read()
-                    if ret and frame is not None and frame.size > 0:
-                        ok = True
-                        break
-                    time.sleep(0.03)
+                    # Configure camera (no MJPG forcing)
+                    try:
+                        cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+                        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+                        cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+                        cap.set(cv2.CAP_PROP_FPS, 30)
+                    except Exception:
+                        pass
 
-                if ok:
-                    return cap, camera_index
+                    # Test if camera actually returns valid frames
+                    ok = False
+                    test_frames = 0
+                    for _ in range(20):
+                        ret, frame = cap.read()
+                        if ret and frame is not None and frame.size > 0:
+                            test_frames += 1
+                            if test_frames >= 3:  # Need at least 3 valid frames
+                                ok = True
+                                break
+                        time.sleep(0.05)
 
-                cap.release()
+                    if ok:
+                        print(f'✓ Camera opened: index={camera_index}, backend={backend_name}')
+                        return cap, camera_index
+
+                    cap.release()
+                    time.sleep(0.1)
+                except Exception as e:
+                    if cap:
+                        try:
+                            cap.release()
+                        except:
+                            pass
+                    continue
 
         return None, None
 
-    def _warm_up_camera(self, cap, frames=20, delay=0.03):
+    def _warm_up_camera(self, cap, frames=15, delay=0.05):
+        """Clear camera buffer by skipping old frames"""
         if cap is None:
             return
-        for _ in range(frames):
-            cap.read()
+        valid_frames = 0
+        for i in range(frames):
+            ret, frame = cap.read()
+            if ret and frame is not None and frame.size > 0:
+                valid_frames += 1
             time.sleep(delay)
+        # Signal that warmup is done
+        if valid_frames > 0:
+            print(f'  Camera warmed up ({valid_frames}/{frames} frames valid)')
 
     def _close_detector(self):
-        detector_obj = getattr(self, 'detector', None)
-        if detector_obj is None:
-            return
+        """Safely close hand detector"""
         try:
-            detector_obj.detector.close()
+            if self.detector is not None:
+                if hasattr(self.detector, 'detector'):
+                    try:
+                        self.detector.detector.close()
+                    except Exception:
+                        pass
+                self.detector = None
         except Exception:
             pass
-        try:
-            detector_obj.detector = None
-        except Exception:
-            pass
-        self.detector = None
 
     def collect(self, custom_gestures=None):
         """
@@ -118,7 +140,7 @@ class DatasetCollector:
         try:
             while gesture_idx < len(gestures_to_collect):
                 ret, frame = cap.read()
-                if not ret:
+                if not ret or frame is None or frame.size == 0:
                     read_failures += 1
                     if read_failures >= max_failures_before_reopen:
                         reconnect_attempts += 1
@@ -133,6 +155,28 @@ class DatasetCollector:
                         self._warm_up_camera(cap)
                         print(f'Reconnected camera index: {cam_idx}')
                     time.sleep(0.03)
+                    continue
+
+                # Skip black/empty frames (all pixels near 0)
+                if np.mean(frame) < 15:  # Frame is too dark/black
+                    read_failures += 1
+                    if read_failures < 5:  # Try a few more times
+                        time.sleep(0.05)
+                        continue
+                    # If many dark frames in a row, likely camera issue
+                    if read_failures >= max_failures_before_reopen:
+                        reconnect_attempts += 1
+                        print(f'⚠ Camera returned black frames. Reconnecting ({reconnect_attempts}/{max_reconnect_attempts})...')
+                        cap.release()
+                        time.sleep(0.5)  # Wait longer before reopening
+                        cap, cam_idx = self._open_camera()
+                        read_failures = 0
+                        if cap is None or reconnect_attempts >= max_reconnect_attempts:
+                            print('✗ Camera reconnect failed. Exiting collector.')
+                            break
+                        time.sleep(1)  # Additional wait for camera to stabilize
+                        self._warm_up_camera(cap)
+                        print(f'✓ Reconnected to camera index {cam_idx}')
                     continue
 
                 read_failures = 0
@@ -197,8 +241,15 @@ class DatasetCollector:
         except KeyboardInterrupt:
             print('Interrupted.')
         finally:
-            cap.release()
-            cv2.destroyAllWindows()
+            try:
+                if cap is not None:
+                    cap.release()
+            except Exception:
+                pass
+            try:
+                cv2.destroyAllWindows()
+            except Exception:
+                pass
             # Explicit close avoids mediapipe __del__ shutdown traceback.
             self._close_detector()
 

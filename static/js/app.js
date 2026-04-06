@@ -1,4 +1,6 @@
 // SignSpeak — Frontend JS
+// Enhanced for continuous multi-sign detection
+
 const $ = id => document.getElementById(id);
 
 const handDot = $("handDot");
@@ -13,9 +15,6 @@ const sentenceText = $("sentenceText");
 const currentWord = $("currentWord");
 const editArea = $("editArea");
 const emptyState = $("emptyState");
-const grammarOutput = $("grammarOutput");
-const grammarLoading = $("grammarLoading");
-const applyBtn = $("applyBtn");
 const wordChips = $("wordChips");
 const statWords = $("statWords");
 const statChars = $("statChars");
@@ -26,6 +25,7 @@ const themeIcon = $("themeIcon");
 const themeLabel = $("themeLabel");
 
 let prevSentence = "", lastCorrected = "", editMode = false, signCount = 0;
+let lastAddedWord = ""; // Track last added word for animation purposes
 
 function getPreferredTheme() {
   return document.documentElement.dataset.theme || "dark";
@@ -63,10 +63,9 @@ function clearVisualState() {
   statWords.textContent = 0;
   statChars.textContent = 0;
   emptyState.style.display = "flex";
-  grammarOutput.innerHTML = '<span class="grammar-placeholder">Press "Fix Grammar" to auto-correct</span>';
-  applyBtn.disabled = true;
   lastCorrected = "";
   prevSentence = "";
+  lastAddedWord = "";
 }
 
 window.addEventListener("load", async () => {
@@ -88,7 +87,7 @@ setInterval(async () => {
     const d = await (await fetch("/state")).json();
     updateUI(d);
   } catch (e) { }
-}, 200);
+}, 150); // Increased poll frequency for smoother updates
 
 function updateUI(d) {
   const { gesture, confidence, sentence, current_word,
@@ -122,15 +121,16 @@ function updateUI(d) {
     document.querySelectorAll(".gesture-pill").forEach(p => p.classList.remove("active"));
   }
 
-  // Word chips — update when new words committed
+  // Word chips — update when new words committed (continuous appending)
   if (word_history && word_history.length > wordChips.children.length) {
     const newWord = word_history[word_history.length - 1];
     addChip(newWord);
     signCount++;
     statSigns.textContent = signCount;
+    lastAddedWord = newWord;
   }
 
-  // Sentence display
+  // Sentence display — shows accumulated words
   sentenceText.textContent = sentence;
   currentWord.textContent = current_word ? " " + current_word : "";
 
@@ -146,28 +146,16 @@ function updateUI(d) {
   // Stats
   statWords.textContent = sentence.trim() ? sentence.trim().split(/\s+/).length : 0;
   statChars.textContent = sentence.length;
-
-  // Grammar correction
-  if (correcting) {
-    grammarLoading.classList.add("show");
-    grammarOutput.style.display = "none";
-  } else {
-    grammarLoading.classList.remove("show");
-    grammarOutput.style.display = "";
-    if (corrected && corrected !== lastCorrected) {
-      lastCorrected = corrected;
-      grammarOutput.textContent = corrected;
-      applyBtn.disabled = false;
-    }
-  }
 }
 
 function addChip(word) {
   const chip = document.createElement("div");
   chip.className = "word-chip";
   chip.textContent = word;
+  chip.style.animation = "slideUp 0.3s ease-out";
   wordChips.appendChild(chip);
-  while (wordChips.children.length > 15) wordChips.removeChild(wordChips.firstChild);
+  // Keep last 20 chips visible
+  while (wordChips.children.length > 20) wordChips.removeChild(wordChips.firstChild);
 }
 
 // ── Buttons ────────────────────────────────────────────────────────────────
@@ -179,7 +167,7 @@ $("backspaceBtn").addEventListener("click", async () => {
 $("clearBtn").addEventListener("click", async () => {
   await fetch("/clear", { method: "POST" });
   clearVisualState();
-  showToast("Cleared");
+  showToast("Cleared ✓");
 });
 
 $("copyBtn").addEventListener("click", () => {
@@ -199,22 +187,6 @@ $("speakBtn").addEventListener("click", async () => {
   showToast("Speaking…");
 });
 
-$("fixGrammarBtn").addEventListener("click", async () => {
-  if (!editArea.value.trim()) { showToast("Nothing to correct yet"); return; }
-  grammarOutput.innerHTML = "";
-  applyBtn.disabled = true;
-  lastCorrected = "";
-  const d = await (await fetch("/fix_grammar", { method: "POST" })).json();
-  showToast(d.triggered ? "AI correcting…" : "Already correcting…");
-});
-
-$("applyBtn").addEventListener("click", async () => {
-  await fetch("/apply_correction", { method: "POST" });
-  grammarOutput.innerHTML = '<span class="grammar-placeholder">Correction applied ✓</span>';
-  applyBtn.disabled = true; lastCorrected = "";
-  showToast("Correction applied ✓");
-});
-
 // Edit sync
 editArea.addEventListener("focus", () => editMode = true);
 editArea.addEventListener("blur", () => editMode = false);
@@ -231,7 +203,6 @@ document.addEventListener("keydown", e => {
   if (document.activeElement === editArea) return;
   if (e.key === "Backspace") { e.preventDefault(); $("backspaceBtn").click(); }
   else if (e.key === "Delete") { e.preventDefault(); $("clearBtn").click(); }
-  else if (e.key === "g") { e.preventDefault(); $("fixGrammarBtn").click(); }
 });
 
 // Toast

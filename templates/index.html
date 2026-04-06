@@ -106,10 +106,11 @@
 
     <!-- How to use -->
     <div class="hint-box">
-      <p class="hint-title">How to use</p>
+      <p class="hint-title">How to use (Continuous Mode)</p>
       <div class="hints">
-        <div class="hint"><span class="hint-key">Show sign</span> Hold steady ~1.5s → word added</div>
-        <div class="hint"><span class="hint-key">Fix Grammar</span> AI corrects the full sentence</div>
+        <div class="hint"><span class="hint-key">Show signs</span> Hold steady ~1s → appended to output</div>
+        <div class="hint"><span class="hint-key">Auto-append</span> Each new sign builds the sentence</div>
+        <div class="hint"><span class="hint-key">Cooldown</span> Same sign needs ~0.8s before repeating</div>
         <div class="hint"><span class="hint-key">Backspace</span> Remove last word</div>
         <div class="hint"><span class="hint-key">Clear</span> Reset everything</div>
         <div class="hint"><span class="hint-key">🔊 Speak</span> Read sentence aloud</div>
@@ -151,30 +152,7 @@
       </div>
     </div>
 
-    <!-- AI Grammar correction -->
-    <div class="grammar-section">
-      <div class="grammar-header">
-        <span class="grammar-label">
-          <span class="ai-badge">AI</span> Grammar Corrected
-        </span>
-        <div class="grammar-actions">
-          <button class="btn-grammar-fix" id="fixGrammarBtn">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            Fix Grammar
-          </button>
-          <button class="btn-grammar-apply" id="applyBtn" disabled>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Apply
-          </button>
-        </div>
-      </div>
-      <div class="grammar-output" id="grammarOutput">
-        <span class="grammar-placeholder">Press "Fix Grammar" to auto-correct</span>
-      </div>
-      <div class="grammar-loading" id="grammarLoading">
-        <div class="spinner"></div> AI is correcting...
-      </div>
-    </div>
+
 
     <!-- Edit area -->
     <div class="edit-section">

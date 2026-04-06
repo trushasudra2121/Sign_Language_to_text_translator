@@ -71,6 +71,12 @@ class HandDetector:
         if result.hand_landmarks:
             num_hands = len(result.hand_landmarks)
             for hand_index, hand in enumerate(result.hand_landmarks):
+                # Extract landmarks first (faster)
+                if not landmarks:
+                    for lm in hand:
+                        landmarks.extend([lm.x, lm.y, lm.z])
+                
+                # Only draw if needed
                 if draw:
                     color = (0, 255, 150) if hand_index == 0 else (255, 180, 60)
                     line_color = (0, 200, 200) if hand_index == 0 else (255, 120, 0)
@@ -85,10 +91,6 @@ class HandDetector:
                         x1 = int(hand[connection[1]].x * w)
                         y1 = int(hand[connection[1]].y * h)
                         cv2.line(image, (x0, y0), (x1, y1), line_color, 2)
-
-                if not landmarks:
-                    for lm in hand:
-                        landmarks.extend([lm.x, lm.y, lm.z])
 
         if len(landmarks) >= 63:
             landmarks = landmarks[:63]

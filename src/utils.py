@@ -22,8 +22,8 @@ def load_labels(file_path=LABELS_PATH, fallback=None):
     return fallback if fallback is not None else GESTURES[1:]
 
 
-def smooth_predictions(pred_history, new_pred, alpha=0.7):
-    """Exponential moving average for stable predictions."""
+def smooth_predictions(pred_history, new_pred, alpha=0.85):
+    """Exponential moving average for stable predictions (optimized alpha=0.85 for faster response)."""
     if not pred_history:
         pred_history.append(new_pred)
         return new_pred
