@@ -1,162 +1,68 @@
-# Sign_Language_to_text_translator
 # SignSpeak — Sign Language to Text Translator
 
-Real-time sign language translator using your working MediaPipe Tasks API,
-SVM model, Flask web interface, and AI grammar correction.
+Real-time sign language translator using MediaPipe Tasks API, SVM model, Flask web interface, and AI grammar correction.
 
----
+## Quick Start
 
-## 📁 Project Structure
+1. Install dependencies:
 
-```
-signspeakv2/
-├── app.py                  ← Main Flask web app
-├── collect_data.py         ← Collect new gesture data
-├── train_model.py          ← Train/retrain the model
-├── delete_sign.py          ← Delete specific gesture data
-├── requirements.txt
-├── hand_landmarker.task    ← MediaPipe model file (download below)
-├── src/
-│   ├── hand_detector.py    ← Your working hand detector
-│   ├── predictor.py        ← Gesture predictor with smoothing
-│   ├── model_trainer.py    ← SVM + RF ensemble trainer
-│   ├── dataset_collector.py← Data collection logic
-│   ├── tts.py              ← Text to speech
-│   └── utils.py            ← Helpers, labels, smoothing
-├── models/
-│   ├── gesture_model.pkl   ← Trained model (already included!)
-│   ├── scaler.pkl          ← Feature scaler (already included!)
-│   └── labels.json         ← Gesture labels (already included!)
-├── data/raw/               ← Collected CSV files go here
-├── templates/index.html    ← Web UI
-├── static/css/style.css
-└── static/js/app.js
-```
-
----
-
-## 🚀 Setup
-
-### Step 1 — Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 2 — Download MediaPipe hand model
+2. Download MediaPipe model:
+
 ```bash
 curl -o hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
 ```
 
-Or download manually from:
-https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+3. Run:
 
-### Step 3 — Run the web app
 ```bash
 python app.py
 ```
 
-Open: **http://localhost:5000**
+Open **http://localhost:5000**
 
----
+## Project Structure
 
-## 🎯 Available Gestures (already trained!)
+- `app.py` — Main Flask web app
+- `src/` — Hand detector, predictor, model trainer, TTS
+- `models/` — Pre-trained gesture model & labels
+- `templates/` — Web UI (HTML/CSS/JS)
+- `data/raw/` — Collected gesture data
 
-The included model already recognizes these 11 gestures:
+## Available Gestures
 
-| Gesture | Meaning |
-|---------|---------|
-| hello | Hello / Hi |
-| yes | Yes |
-| no | No |
-| thank_you | Thank you |
-| please | Please |
-| stop | Stop |
-| help | Help me |
-| eat | Eat / Food |
-| drink | Drink / Water |
-| i | I / Me |
-| you | You |
+The model recognizes 11 gestures: hello, yes, no, thank_you, please, stop, help, eat, drink, i, you
 
----
+## Adding Custom Gestures
 
-## ➕ Adding New Gestures
-
-### Step 1 — Collect data
 ```bash
-python collect_data.py
-```
-- Type gesture names when prompted (e.g. `good,bad,sorry`)
-- Press **SPACE** to start/stop recording
-- Press **ESC** to skip to next gesture
-- Press **Q** to quit and save
-
-### Step 2 — Retrain
-```bash
-python train_model.py
+python collect_data.py   # Collect data (SPACE to record, Q to save)
+python train_model.py    # Retrain model
+python app.py            # Run
 ```
 
-### Step 3 — Run app
-```bash
-python app.py
-```
+## Web App Features
 
----
+- Live camera feed with hand skeleton overlay
+- Gesture detection with ~1.5s hold to add word
+- Grammar correction via AI
+- Text-to-speech output
+- Keyboard shortcuts: Backspace (remove word), Delete (clear), G (fix grammar)
 
-## 🌐 How the Web App Works
+## How It Works
 
-| Feature | Description |
-|---------|-------------|
-| Left panel | Live camera with hand skeleton overlay |
-| Right panel | Sentence built from detected gestures |
-| Hold gesture | ~1.5s hold → word added to sentence |
-| Fix Grammar | Claude AI corrects the sentence |
-| Apply | Replace raw text with corrected version |
-| 🔊 Speak | Browser text-to-speech reads sentence aloud |
-| Copy | Copies sentence to clipboard |
-| Backspace | Removes last word |
-| Clear All | Resets everything |
+1. MediaPipe detects 21 hand landmarks
+2. Features normalized with StandardScaler
+3. SVM + Random Forest ensemble predicts gesture
+4. Exponential smoothing stabilizes predictions over 10 frames
+5. 12-frame stability buffer & 1.8s cooldown prevent false positives
 
-### Keyboard Shortcuts
-| Key | Action |
-|-----|--------|
-| `Backspace` | Remove last word |
-| `Delete` | Clear everything |
-| `G` | Fix grammar |
+## Troubleshooting
 
----
-
-## 🧠 How Detection Works
-
-1. **MediaPipe Tasks API** detects 21 hand landmarks per frame
-2. Landmarks (63 features) fed to **StandardScaler** for normalization
-3. **SVM + Random Forest ensemble** predicts gesture with probability
-4. **Exponential smoothing** over last 10 frames for stable predictions
-5. **Stability buffer** of 12 frames — gesture must be consistent before committing
-6. **1.8s cooldown** prevents same word being added repeatedly
-
----
-
-## 🔧 Tuning Detection
-
-In `app.py`:
-```python
-COMMIT_COOLDOWN = 1.8   # seconds between word commits (lower = faster)
-BUFFER_REQUIRED = 12    # frames needed for stable detection (lower = more sensitive)
-```
-
-In `src/predictor.py`:
-```python
-smoothed_conf > 0.6     # confidence threshold (lower = more detections)
-```
-
----
-
-## ⚠️ Troubleshooting
-
-| Problem | Fix |
-|---------|-----|
-| `hand_landmarker.task not found` | Download the file (Step 2 above) |
-| Hand detected but no gesture | Lower `BUFFER_REQUIRED` to 8 |
-| Wrong gestures detected | Recollect data with better lighting |
-| Camera not opening | Check camera permissions |
-| `mediapipe` error | Use `pip install mediapipe==0.10.9` |
+- **hand_landmarker.task not found** → Download the model file
+- **No gesture detected** → Lower `BUFFER_REQUIRED` to 8 in app.py
+- **Wrong gestures** → Recollect data with better lighting
+- **Camera error** → Check camera permissions
