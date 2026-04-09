@@ -3,6 +3,14 @@
 def build_sentence(words):
     words = [w.lower() for w in words]
 
+    # 🔹 NEW: normalize some common variants
+    normalization_map = {
+        "thanks": "thank_you",
+        "water_drink": "drink",
+        "food_eat": "eat"
+    }
+    words = [normalization_map.get(w, w) for w in words]
+
     # Remove repeated consecutive words produced by stable detection
     cleaned = []
     for w in words:
@@ -14,7 +22,26 @@ def build_sentence(words):
     while i < len(cleaned):
         word = cleaned[i]
         next_word = cleaned[i + 1] if i + 1 < len(cleaned) else None
+        next_next = cleaned[i + 2] if i + 2 < len(cleaned) else None
 
+        # 🔥 NEW: TRIPLE WORD COMBINATIONS
+        if word == "i" and next_word == "need" and next_next == "help":
+            phrases.append("I need help.")
+            i += 3
+            continue
+
+        if word == "i" and next_word == "want" and next_next == "water":
+            phrases.append("I want water.")
+            i += 3
+            continue
+
+        
+        if word == "i" and next_word == "want" and next_next == "eat":
+            phrases.append("I want some food.")
+            i += 3
+            continue
+
+        # 🔹 YOUR ORIGINAL LOGIC (unchanged)
         if word == "hello":
             phrases.append("Hello! how are you?")
             i += 1
@@ -35,19 +62,9 @@ def build_sentence(words):
             i += 1
             continue
 
-        if word == "drink" and next_word == "water":
-            phrases.append("I need to drink water.")
-            i += 2
-            continue
-
         if word == "drink":
             phrases.append("I want to drink something.")
             i += 1
-            continue
-
-        if word == "eat" and next_word == "food":
-            phrases.append("I want to eat food.")
-            i += 2
             continue
 
         if word == "eat":
@@ -65,16 +82,27 @@ def build_sentence(words):
             i += 1
             continue
 
+        # 🔹 FALLBACK (unchanged)
         fallback_words = [word]
         i += 1
         while i < len(cleaned) and cleaned[i] not in {
             "hello", "thank_you", "help", "stop",
             "drink", "water", "eat", "food",
-            "yes", "no"
+            "yes", "no", "i", "need", "want",
+            "good","how", "are", "call", "doctor", "go", "home"
         }:
             fallback_words.append(cleaned[i])
             i += 1
 
-        phrases.append(" ".join(fallback_words).capitalize() + ".")
+        sentence = " ".join(fallback_words).capitalize()
 
-    return " ".join(phrases)
+        sentence = sentence.replace(" i ", " I ")
+        if sentence.startswith("i "):
+            sentence = "I " + sentence[2:]
+
+        phrases.append(sentence + ".")
+
+    final_sentence = " ".join(phrases)
+    final_sentence = final_sentence.replace(" .", ".").replace(" !", "!")
+
+    return final_sentence

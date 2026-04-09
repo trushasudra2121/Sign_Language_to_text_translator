@@ -3,9 +3,37 @@ import os
 import json
 from datetime import datetime
 
-GESTURES = ['none', 'hello', 'yes', 'no', 'thank_you', 'please', 'stop', 'help', 'eat', 'drink', 'done','bye']
-LABELS_PATH = 'models/labels.json'
+GESTURES = [
+    'none',
 
+    # Basic
+    'hello', 'bye', 'yes', 'no', 'please', 'stop', 'done',
+
+    # Core actions
+    'help', 'eat', 'drink',
+
+    # Objects
+    'water', 'food', 'medicine', 'book', 'phone',
+
+    # Sentence words
+    'i', 'need', 'want', 'am',
+
+    # Emotions / states
+    'hungry', 'thirsty', 'sick',
+
+    # Greetings
+    'good', 'morning', 'afternoon', 'night',
+
+    # Questions
+    'how', 'are',
+
+    # Actions
+    'go', 'home', 'call', 'doctor',
+
+    # Polite / variants
+    'thank_you', 'thank'
+]
+LABELS_PATH = 'models/labels.json'
 
 def save_labels(labels, file_path=LABELS_PATH):
     os.makedirs(os.path.dirname(file_path), exist_ok=True)

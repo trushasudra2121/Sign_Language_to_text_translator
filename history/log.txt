@@ -158,3 +158,87 @@
 2026-04-07 15:34:12 - Gesture: hello, Sentence: Hello! how are you? Yes. Hello! how are you? 
 2026-04-07 15:34:12 - Gesture: hello, Sentence: Hello! how are you? Yes. Hello! how are you? 
 2026-04-07 15:34:16 - Gesture: hello, Sentence: Hello! how are you? Yes. Hello! how are you? 
+2026-04-09 21:17:24 - Gesture: go, Sentence: Go. 
+2026-04-09 21:17:25 - Gesture: go, Sentence: Go. 
+2026-04-09 21:17:28 - Gesture: go, Sentence: Go. 
+2026-04-09 21:17:35 - Gesture: home, Sentence: I want to go home. 
+2026-04-09 21:17:36 - Gesture: home, Sentence: I want to go home. 
+2026-04-09 21:41:34 - Gesture: stop, Sentence: Stop. 
+2026-04-09 21:41:35 - Gesture: stop, Sentence: Stop. 
+2026-04-09 21:41:36 - Gesture: stop, Sentence: Stop. 
+2026-04-09 21:41:50 - Gesture: done, Sentence: Stop. Done. 
+2026-04-09 21:41:51 - Gesture: done, Sentence: Stop. Done. 
+2026-04-09 21:41:51 - Gesture: done, Sentence: Stop. Done. 
+2026-04-09 21:41:52 - Gesture: done, Sentence: Stop. Done. 
+2026-04-09 21:41:54 - Gesture: done, Sentence: Stop. Done. 
+2026-04-09 21:41:55 - Gesture: done, Sentence: Stop. Done. 
+2026-04-09 21:41:57 - Gesture: done, Sentence: Stop. Done. 
+2026-04-09 21:42:00 - Gesture: drink, Sentence: Stop. Done. I want to drink something. 
+2026-04-09 21:42:01 - Gesture: drink, Sentence: Stop. Done. I want to drink something. 
+2026-04-09 21:42:11 - Gesture: thank_you, Sentence: Stop. Done. I want to drink something. Thank you. 
+2026-04-09 21:42:12 - Gesture: thank_you, Sentence: Stop. Done. I want to drink something. Thank you. 
+2026-04-09 21:42:20 - Gesture: no, Sentence: Stop. Done. I want to drink something. Thank you. No. 
+2026-04-09 21:42:21 - Gesture: no, Sentence: Stop. Done. I want to drink something. Thank you. No. 
+2026-04-09 21:42:22 - Gesture: no, Sentence: Stop. Done. I want to drink something. Thank you. No. 
+2026-04-09 21:42:23 - Gesture: no, Sentence: Stop. Done. I want to drink something. Thank you. No. 
+2026-04-09 21:42:26 - Gesture: done, Sentence: Stop. Done. I want to drink something. Thank you. No. Done. 
+2026-04-09 21:42:27 - Gesture: done, Sentence: Stop. Done. I want to drink something. Thank you. No. Done. 
+2026-04-09 21:47:26 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-09 21:47:27 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-09 21:47:28 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-09 21:47:31 - Gesture: stop, Sentence: Hello! how are you? Stop. 
+2026-04-09 21:47:32 - Gesture: stop, Sentence: Hello! how are you? Stop. 
+2026-04-09 21:47:39 - Gesture: stop, Sentence: Hello! how are you? Stop. 
+2026-04-09 21:47:40 - Gesture: stop, Sentence: Hello! how are you? Stop. 
+2026-04-09 21:47:41 - Gesture: stop, Sentence: Hello! how are you? Stop. 
+2026-04-09 21:47:43 - Gesture: stop, Sentence: Hello! how are you? Stop. 
+2026-04-09 21:47:44 - Gesture: stop, Sentence: Hello! how are you? Stop. 
+2026-04-09 21:47:45 - Gesture: stop, Sentence: Hello! how are you? Stop. 
+2026-04-09 21:47:46 - Gesture: stop, Sentence: Hello! how are you? Stop. 
+2026-04-09 21:47:50 - Gesture: yes, Sentence: Hello! how are you? Stop. Yes. 
+2026-04-09 21:47:52 - Gesture: drink, Sentence: Hello! how are you? Stop. Yes. I want to drink something. 
+2026-04-09 21:47:53 - Gesture: drink, Sentence: Hello! how are you? Stop. Yes. I want to drink something. 
+2026-04-09 21:47:58 - Gesture: stop, Sentence: Hello! how are you? Stop. Yes. I want to drink something. Stop. 
+2026-04-09 21:48:33 - Gesture: yes, Sentence: Yes. 
+2026-04-09 21:52:42 - Gesture: i, Sentence: I. 
+2026-04-09 21:52:48 - Gesture: i, Sentence: I. 
+2026-04-09 21:52:57 - Gesture: yes, Sentence: I. Yes. 
+2026-04-09 21:52:58 - Gesture: yes, Sentence: I. Yes. 
+2026-04-09 21:53:06 - Gesture: i, Sentence: I. Yes. I. 
+2026-04-09 21:53:07 - Gesture: i, Sentence: I. Yes. I. 
+2026-04-09 21:53:19 - Gesture: i, Sentence: I. 
+2026-04-09 21:53:20 - Gesture: i, Sentence: I. 
+2026-04-09 22:04:46 - Gesture: eat, Sentence: I want to eat. 
+2026-04-09 22:04:47 - Gesture: eat, Sentence: I want to eat. 
+2026-04-09 22:04:59 - Gesture: water, Sentence: I want to eat. Water. 
+2026-04-09 22:05:00 - Gesture: water, Sentence: I want to eat. Water. 
+2026-04-09 22:05:06 - Gesture: i, Sentence: I want to eat. Water. I. 
+2026-04-09 22:05:07 - Gesture: i, Sentence: I want to eat. Water. I. 
+2026-04-09 22:05:14 - Gesture: water, Sentence: I want to eat. Water. I. Water. 
+2026-04-09 22:05:15 - Gesture: water, Sentence: I want to eat. Water. I. Water. 
+2026-04-09 22:05:17 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. 
+2026-04-09 22:05:18 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. 
+2026-04-09 22:05:19 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. 
+2026-04-09 22:05:23 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. 
+2026-04-09 22:05:24 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. 
+2026-04-09 22:05:38 - Gesture: need, Sentence: I want to eat. Water. I. Water. I. Need. 
+2026-04-09 22:05:39 - Gesture: need, Sentence: I want to eat. Water. I. Water. I. Need. 
+2026-04-09 22:05:40 - Gesture: need, Sentence: I want to eat. Water. I. Water. I. Need. 
+2026-04-09 22:05:43 - Gesture: water, Sentence: I want to eat. Water. I. Water. I. Need. Water. 
+2026-04-09 22:05:44 - Gesture: water, Sentence: I want to eat. Water. I. Water. I. Need. Water. 
+2026-04-09 22:05:45 - Gesture: water, Sentence: I want to eat. Water. I. Water. I. Need. Water. 
+2026-04-09 22:05:46 - Gesture: water, Sentence: I want to eat. Water. I. Water. I. Need. Water. 
+2026-04-09 22:05:47 - Gesture: water, Sentence: I want to eat. Water. I. Water. I. Need. Water. 
+2026-04-09 22:06:11 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. Need. Water. I. 
+2026-04-09 22:06:20 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. Need. Water. I. 
+2026-04-09 22:06:21 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. Need. Water. I. 
+2026-04-09 22:06:22 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. Need. Water. I. 
+2026-04-09 22:06:23 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. Need. Water. I. 
+2026-04-09 22:06:24 - Gesture: i, Sentence: I want to eat. Water. I. Water. I. Need. Water. I. 
+2026-04-09 22:06:27 - Gesture: want, Sentence: I want to eat. Water. I. Water. I. Need. Water. I. Want. 
+2026-04-09 22:06:28 - Gesture: want, Sentence: I want to eat. Water. I. Water. I. Need. Water. I. Want. 
+2026-04-09 22:06:29 - Gesture: want, Sentence: I want to eat. Water. I. Water. I. Need. Water. I. Want. 
+2026-04-09 22:06:32 - Gesture: eat, Sentence: I want to eat. Water. I. Water. I. Need. Water. I want some food. 
+2026-04-09 22:06:33 - Gesture: eat, Sentence: I want to eat. Water. I. Water. I. Need. Water. I want some food. 
+2026-04-09 22:06:47 - Gesture: good, Sentence: Good. 
+2026-04-09 22:06:48 - Gesture: good, Sentence: Good. 
