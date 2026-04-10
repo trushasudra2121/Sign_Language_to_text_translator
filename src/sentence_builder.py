@@ -35,10 +35,55 @@ def build_sentence(words):
             i += 3
             continue
 
-        
-        if word == "i" and next_word == "want" and next_next == "eat":
-            phrases.append("I want some food.")
+        if word == "i" and next_word == "am" and next_next == "hungry":
+            phrases.append("I am hungry.")
             i += 3
+            continue
+
+        # 🔥 NEW: DOUBLE WORD COMBINATIONS
+        if word == "good" and next_word == "morning":
+            phrases.append("Good morning.")
+            i += 2
+            continue
+
+        if word == "good" and next_word == "afternoon":
+            phrases.append("Good afternoon.")
+            i += 2
+            continue
+
+        if word == "good" and next_word == "night":
+            phrases.append("Good night.")
+            i += 2
+            continue
+
+        if word == "how" and next_word == "are":
+            phrases.append("How are you?")
+            i += 2
+            continue
+
+        if word == "thank" and next_word == "you":
+            phrases.append("Thank you.")
+            i += 2
+            continue
+
+        if word == "call" and next_word == "doctor":
+            phrases.append("Please call the doctor.")
+            i += 2
+            continue
+
+        if word == "go" and next_word == "home":
+            phrases.append("I want to go home.")
+            i += 2
+            continue
+
+        if word == "drink" and next_word == "water":
+            phrases.append("I need to drink water.")
+            i += 2
+            continue
+
+        if word == "eat" and next_word == "food":
+            phrases.append("I want to eat food.")
+            i += 2
             continue
 
         # 🔹 YOUR ORIGINAL LOGIC (unchanged)
@@ -82,6 +127,11 @@ def build_sentence(words):
             i += 1
             continue
 
+        if word == "water":
+            phrases.append("I want water.")
+            i += 1
+            continue
+
         # 🔹 FALLBACK (unchanged)
         fallback_words = [word]
         i += 1
@@ -89,7 +139,8 @@ def build_sentence(words):
             "hello", "thank_you", "help", "stop",
             "drink", "water", "eat", "food",
             "yes", "no", "i", "need", "want",
-            "good","how", "are", "call", "doctor", "go", "home"
+            "good", "morning", "night", "afternoon",
+            "how", "are", "call", "doctor", "go", "home"
         }:
             fallback_words.append(cleaned[i])
             i += 1
