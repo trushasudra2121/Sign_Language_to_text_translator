@@ -242,3 +242,80 @@
 2026-04-09 22:06:33 - Gesture: eat, Sentence: I want to eat. Water. I. Water. I. Need. Water. I want some food. 
 2026-04-09 22:06:47 - Gesture: good, Sentence: Good. 
 2026-04-09 22:06:48 - Gesture: good, Sentence: Good. 
+2026-04-10 13:14:38 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-10 13:14:39 - Gesture: hello, Sentence: Hello! how are you? 
+2026-04-10 13:14:41 - Gesture: yes, Sentence: Hello! how are you? Yes. 
+2026-04-10 13:14:45 - Gesture: eat, Sentence: Hello! how are you? Yes. I want to eat. 
+2026-04-10 13:14:46 - Gesture: eat, Sentence: Hello! how are you? Yes. I want to eat. 
+2026-04-10 13:14:48 - Gesture: eat, Sentence: Hello! how are you? Yes. I want to eat. 
+2026-04-10 13:14:53 - Gesture: eat, Sentence: Hello! how are you? Yes. I want to eat. 
+2026-04-10 13:15:09 - Gesture: help, Sentence: Hello! how are you? Yes. I want to eat. Please help me. 
+2026-04-10 13:15:10 - Gesture: help, Sentence: Hello! how are you? Yes. I want to eat. Please help me. 
+2026-04-10 13:15:37 - Gesture: water, Sentence: Hello! how are you? Yes. I want to eat. Please help me. Water. 
+2026-04-10 13:15:38 - Gesture: water, Sentence: Hello! how are you? Yes. I want to eat. Please help me. Water. 
+2026-04-10 13:15:57 - Gesture: eat, Sentence: Hello! how are you? Yes. I want to eat. Please help me. Water. I want to eat. 
+2026-04-10 13:16:03 - Gesture: water, Sentence: Hello! how are you? Yes. I want to eat. Please help me. Water. I want to eat. Water. 
+2026-04-10 13:17:12 - Gesture: stop, Sentence: Hello! how are you? Yes. I want to eat. Please help me. Water. I want to eat. Water. Stop. 
+2026-04-10 13:17:13 - Gesture: stop, Sentence: Hello! how are you? Yes. I want to eat. Please help me. Water. I want to eat. Water. Stop. 
+2026-04-10 13:22:29 - Gesture: water, Sentence: Water. 
+2026-04-10 13:22:30 - Gesture: water, Sentence: Water. 
+2026-04-10 13:22:31 - Gesture: water, Sentence: Water. 
+2026-04-10 13:22:32 - Gesture: water, Sentence: Water. 
+2026-04-10 13:22:35 - Gesture: drink, Sentence: Water. I want to drink something. 
+2026-04-10 13:22:36 - Gesture: drink, Sentence: Water. I want to drink something. 
+2026-04-10 13:22:47 - Gesture: water, Sentence: Water. I want to drink something. Water. 
+2026-04-10 13:22:48 - Gesture: water, Sentence: Water. I want to drink something. Water. 
+2026-04-10 13:22:49 - Gesture: water, Sentence: Water. I want to drink something. Water. 
+2026-04-10 13:23:01 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:03 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:04 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:10 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:11 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:12 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:13 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:16 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:18 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:19 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:20 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:21 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:23 - Gesture: water, Sentence: Water. I want to drink something. Water. I want to drink something. Water. 
+2026-04-10 13:23:24 - Gesture: water, Sentence: Water. I want to drink something. Water. I want to drink something. Water. 
+2026-04-10 13:23:25 - Gesture: water, Sentence: Water. I want to drink something. Water. I want to drink something. Water. 
+2026-04-10 13:23:26 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:27 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:28 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:29 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:29 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:30 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:31 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:32 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:33 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:34 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:35 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:36 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:39 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:23:40 - Gesture: drink, Sentence: Water. I want to drink something. Water. I want to drink something. Water. I want to drink something. 
+2026-04-10 13:24:33 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:24:33 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:24:35 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:24:36 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:24:37 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:24:38 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:24:39 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:24:40 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:24:47 - Gesture: water, Sentence: I want to drink something. Water. 
+2026-04-10 13:25:26 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:27 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:29 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:30 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:31 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:32 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:33 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:34 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:35 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:36 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:37 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:37 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:40 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:44 - Gesture: drink, Sentence: I want to drink something. 
+2026-04-10 13:25:45 - Gesture: drink, Sentence: I want to drink something. 
